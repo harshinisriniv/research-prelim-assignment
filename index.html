@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshit N. Joe | Translational Researcher · Texas A&M</title>
+<meta name="description" content="PhD Candidate in Animal Science at Texas A&M University. AI-driven decision modeling for sustainable livestock systems.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0C1118;
+    --bg2: #131B25;
+    --bg3: #192030;
+    --teal: #1DA57A;
+    --teal-dim: rgba(29,165,122,0.15);
+    --teal-border: rgba(29,165,122,0.35);
+    --amber: #E8A838;
+    --amber-dim: rgba(232,168,56,0.12);
+    --text: #DDD9D0;
+    --text-sec: #7A8494;
+    --text-dim: #3E4755;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(12,17,24,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--text-sec); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 5vw; }
+  section { padding: 90px 0; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal); font-weight: 500; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(28px, 4vw, 38px);
+    font-weight: 600; line-height: 1.2; color: var(--text);
+    margin-bottom: 48px;
+  }
+  .section-title em { color: var(--teal); font-style: italic; }
+  .divider { height: 1px; background: var(--border); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 58px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(29,165,122,0.08) 0%, transparent 70%);
+    top: 50%; left: -100px; transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; padding: 60px 0; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-dim); border: 1px solid var(--teal-border);
+    border-radius: 20px; padding: 5px 14px;
+    font-size: 12px; color: var(--teal); font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: #EAE7E0;
+    margin-bottom: 8px;
+  }
+  .hero-name .initial { color: var(--teal); }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-sec);
+    margin-bottom: 28px;
+  }
+  .hero-desc {
+    font-size: 16px; color: var(--text-sec); line-height: 1.75;
+    max-width: 580px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+  .btn-primary {
+    background: var(--teal); color: #0C1118;
+    padding: 12px 28px; border-radius: 4px;
+    font-weight: 600; font-size: 14px; text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    padding: 11px 28px; border-radius: 4px;
+    font-weight: 500; font-size: 14px; text-decoration: none;
+    border: 1px solid var(--border-hover);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    max-width: 620px;
+  }
+  .hero-stat {
+    background: var(--bg2);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-family: var(--serif); font-size: 32px; font-weight: 700;
+    color: var(--teal); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-label { font-size: 11px; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text p { color: var(--text-sec); line-height: 1.85; margin-bottom: 18px; }
+  .about-text p strong { color: var(--text); }
+  .about-info { }
+  .info-row {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { color: var(--teal); font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+  .info-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+  .info-value { font-size: 14px; color: var(--text); }
+
+  /* ── EDUCATION ── */
+  #education { }
+  .edu-list { display: flex; flex-direction: column; gap: 0; }
+  .edu-item {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 30px; padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .edu-item.visible { opacity: 1; transform: translateY(0); }
+  .edu-year { font-size: 13px; color: var(--teal); font-weight: 500; padding-top: 4px; }
+  .edu-degree { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .edu-inst { font-size: 14px; color: var(--text-sec); margin-bottom: 8px; }
+  .edu-focus { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--bg2); }
+  .research-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .research-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 28px;
+    transition: border-color 0.25s, transform 0.2s;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s, border-color 0.25s;
+  }
+  .research-card.visible { opacity: 1; transform: translateY(0); }
+  .research-card:hover { border-color: var(--teal-border); transform: translateY(-3px); }
+  .research-icon { font-size: 28px; margin-bottom: 16px; }
+  .research-card h3 { font-family: var(--serif); font-size: 18px; color: var(--text); margin-bottom: 10px; }
+  .research-card p { font-size: 13px; color: var(--text-sec); line-height: 1.7; }
+
+  /* ── IMPACT DASHBOARD ── */
+  #impact { }
+  .impact-intro { color: var(--text-sec); max-width: 600px; margin-bottom: 48px; line-height: 1.8; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px; }
+  .metric-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 24px 20px; text-align: center;
+    opacity: 0; transform: scale(0.95);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .metric-card.visible { opacity: 1; transform: scale(1); }
+  .metric-num {
+    font-family: var(--serif); font-size: 40px; font-weight: 700;
+    color: var(--teal); line-height: 1;
+  }
+  .metric-num.amber { color: var(--amber); }
+  .metric-unit { font-size: 20px; }
+  .metric-label { font-size: 12px; color: var(--text-sec); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .chart-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 28px;
+  }
+  .chart-title { font-size: 13px; color: var(--text-sec); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; font-weight: 500; }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: var(--bg2); }
+  .pub-tabs { display: flex; gap: 4px; margin-bottom: 36px; flex-wrap: wrap; }
+  .pub-tab {
+    padding: 8px 18px; border-radius: 20px; cursor: pointer;
+    font-size: 13px; font-weight: 500; border: 1px solid var(--border);
+    color: var(--text-sec); background: transparent; transition: all 0.2s;
+  }
+  .pub-tab.active { background: var(--teal); color: #0C1118; border-color: var(--teal); }
+  .pub-tab:hover:not(.active) { border-color: var(--border-hover); color: var(--text); }
+  .pub-list { display: none; }
+  .pub-list.active { display: flex; flex-direction: column; gap: 20px; }
+  .pub-item {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 22px 24px;
+    border-left: 3px solid var(--teal);
+    opacity: 0; transform: translateX(-10px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .pub-item.visible { opacity: 1; transform: translateX(0); }
+  .pub-type { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--teal); font-weight: 500; margin-bottom: 6px; }
+  .pub-title { font-size: 15px; color: var(--text); line-height: 1.5; margin-bottom: 8px; font-weight: 500; }
+  .pub-authors { font-size: 13px; color: var(--text-sec); margin-bottom: 4px; }
+  .pub-venue { font-size: 13px; color: var(--text-dim); font-style: italic; }
+  .pub-year { font-size: 12px; color: var(--amber); font-weight: 500; float: right; }
+  .pub-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--teal); text-decoration: none; margin-top: 10px; }
+  .pub-link:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block; font-size: 10px; padding: 2px 8px;
+    border-radius: 10px; font-weight: 500; margin-left: 8px; vertical-align: middle;
+  }
+  .badge-press { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(232,168,56,0.25); }
+  .badge-funded { background: var(--teal-dim); color: var(--teal); border: 1px solid var(--teal-border); }
+
+  /* ── GRANTS ── */
+  #grants { }
+  .grants-grid { display: flex; flex-direction: column; gap: 16px; }
+  .grant-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px 24px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 16px; align-items: center;
+    opacity: 0; transition: opacity 0.5s;
+  }
+  .grant-item.visible { opacity: 1; }
+  .grant-title { font-size: 14px; color: var(--text); line-height: 1.5; margin-bottom: 4px; }
+  .grant-org { font-size: 12px; color: var(--text-sec); }
+  .grant-status {
+    font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px;
+    white-space: nowrap; text-align: center;
+  }
+  .status-funded { background: var(--teal-dim); color: var(--teal); border: 1px solid var(--teal-border); }
+  .status-review { background: rgba(232,168,56,0.1); color: var(--amber); border: 1px solid rgba(232,168,56,0.25); }
+  .status-other { background: rgba(255,255,255,0.04); color: var(--text-dim); border: 1px solid var(--border); }
+
+  /* ── TEACHING ── */
+  #teaching { background: var(--bg2); }
+  .teaching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .teaching-col h3 { font-family: var(--serif); font-size: 22px; color: var(--text); margin-bottom: 24px; }
+  .teaching-item {
+    display: flex; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    opacity: 0; transition: opacity 0.5s;
+  }
+  .teaching-item.visible { opacity: 1; }
+  .t-dot { width: 7px; height: 7px; background: var(--teal); border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+  .t-text { font-size: 14px; color: var(--text-sec); line-height: 1.5; }
+  .t-year { font-size: 11px; color: var(--teal); font-weight: 500; margin-top: 3px; }
+
+  /* ── AWARDS ── */
+  #awards { }
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .award-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .award-item.visible { opacity: 1; transform: translateY(0); }
+  .award-star { color: var(--amber); font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .award-name { font-size: 14px; color: var(--text); line-height: 1.4; margin-bottom: 4px; }
+  .award-year { font-size: 12px; color: var(--text-sec); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .project-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 26px;
+    transition: border-color 0.25s;
+    opacity: 0; transition: opacity 0.5s, border-color 0.25s;
+  }
+  .project-card.visible { opacity: 1; }
+  .project-card:hover { border-color: var(--teal-border); }
+  .project-card h3 { font-size: 16px; color: var(--text); margin-bottom: 10px; font-weight: 500; }
+  .project-card p { font-size: 13px; color: var(--text-sec); line-height: 1.7; margin-bottom: 16px; }
+  .project-link { font-size: 12px; color: var(--teal); text-decoration: none; }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ── CONTACT ── */
+  #contact { border-top: 1px solid var(--border); }
+  .contact-inner { text-align: center; max-width: 560px; margin: 0 auto; }
+  .contact-inner h2 { font-family: var(--serif); font-size: 36px; margin-bottom: 16px; }
+  .contact-inner p { color: var(--text-sec); margin-bottom: 36px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border: 1px solid var(--border);
+    border-radius: 6px; text-decoration: none; color: var(--text);
+    font-size: 14px; transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--teal); color: var(--teal); }
+  .contact-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 30px 5vw; text-align: center;
+    font-size: 12px; color: var(--text-dim);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── UTILITY ── */
+  .tag {
+    display: inline-block; background: var(--bg3);
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 3px 10px; font-size: 12px; color: var(--text-sec);
+    margin: 3px;
+  }
+
+  @media (max-width: 680px) {
+    .about-grid, .charts-grid, .teaching-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .edu-item { grid-template-columns: 1fr; gap: 6px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    nav .nav-links { display: none; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#">H.N.<span>Joe</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#grants">Grants</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">PhD Candidate · Texas A&M University</div>
+      <h1 class="hero-name">
+        <span class="initial">H</span>arshit N. Joe
+      </h1>
+      <p class="hero-title">Translational Researcher in AI for Sustainable Livestock Systems</p>
+      <p class="hero-desc">
+        Driving transformation across Agriculture, Business, and Technology — 
+        using <strong style="color:var(--text)">AI decision modeling</strong>, 
+        precision livestock technology, and systems thinking to solve 
+        complex challenges in animal health and food security.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:hnj@tamu.edu">Get in Touch</a>
+        <a class="btn-secondary" href="https://github.com/Adeolujoe" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">12<span style="font-size:20px">+</span></div>
+          <div class="hero-stat-label">Grants Written</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Presentations</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">70<span style="font-size:20px">+</span></div>
+          <div class="hero-stat-label">Students Mentored</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">10<span style="font-size:20px">+</span></div>
+          <div class="hero-stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">Profile</p>
+        <h2 class="section-title" style="margin-bottom:28px">Multi-dynamic<br><em>translational researcher</em></h2>
+        <p>I am a multi-dynamic translational researcher driving transformation across Agriculture, Business, and Technology. My research spans the design, strategy, and technical implementation of <strong>sustainability-focused projects</strong>, utilizing data-driven approaches for agriculture, food security, and livelihoods over the past decade.</p>
+        <p>Capitalizing on my interest in translational research, my current work is focused on <strong>decision modeling using artificial intelligence algorithms</strong> for disease prediction and production optimization in animal systems — specifically Bovine Respiratory Disease (BRD) in beef cattle.</p>
+        <div style="margin-top:24px">
+          <span class="tag">Computer Vision</span><span class="tag">Agent-Based Modeling</span><span class="tag">System Dynamics</span><span class="tag">Neural Networks</span><span class="tag">Python · R</span><span class="tag">Digital Twin</span><span class="tag">Tableau · Power BI</span><span class="tag">Grant Writing</span>
+        </div>
+      </div>
+      <div class="about-info reveal">
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">Location</div>
+            <div class="info-value">Bryan, Texas 77807</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🎓</span>
+          <div>
+            <div class="info-label">Institution</div>
+            <div class="info-value">Texas A&M University, College Station</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🔬</span>
+          <div>
+            <div class="info-label">Lab</div>
+            <div class="info-value">AI for Sustainable Livestock Systems Lab</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📧</span>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value"><a href="mailto:hnj@tamu.edu" style="color:var(--teal);text-decoration:none">hnj@tamu.edu</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🐙</span>
+          <div>
+            <div class="info-label">GitHub</div>
+            <div class="info-value"><a href="https://github.com/Adeolujoe" target="_blank" style="color:var(--teal);text-decoration:none">github.com/Adeolujoe</a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📄</span>
+          <div>
+            <div class="info-label">ORCID / Scholar</div>
+            <div class="info-value" style="color:var(--text-sec)">Available on request</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="container">
+    <p class="section-label reveal">Education</p>
+    <h2 class="section-title reveal">Academic<br><em>credentials</em></h2>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-year">Expected 2027</div>
+        <div>
+          <div class="edu-degree">PhD in Animal Science</div>
+          <div class="edu-inst">Texas A&M University, College Station, TX</div>
+          <div class="edu-focus">Specialization: AI for Sustainable Livestock Systems</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2024</div>
+        <div>
+          <div class="edu-degree">Executive MBA</div>
+          <div class="edu-inst">Quantic School of Business and Technology</div>
+          <div class="edu-focus">Business strategy, innovation, and technology leadership</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2014</div>
+        <div>
+          <div class="edu-degree">Doctor of Veterinary Medicine (DVM)</div>
+          <div class="edu-inst">University of Ibadan, Oyo State, Nigeria</div>
+          <div class="edu-focus">Animal medicine, disease management, and clinical practice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── RESEARCH ── -->
+<section id="research">
+  <div class="container">
+    <p class="section-label reveal">Research Focus</p>
+    <h2 class="section-title reveal">Current research<br><em>interests</em></h2>
+    <div class="research-cards">
+      <div class="research-card">
+        <div class="research-icon">🤖</div>
+        <h3>AI Decision Modeling</h3>
+        <p>Designing and deploying artificial intelligence algorithms for early detection of Bovine Respiratory Disease (BRD) and production optimization in feedlot beef systems.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">👁️</div>
+        <h3>Precision Livestock Technology</h3>
+        <p>Computer vision systems and vision language models (VLMs) for real-time animal identification, activity recognition, and DART score prediction in feedlot cattle.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">🔄</div>
+        <h3>Systems Dynamics Modeling</h3>
+        <p>Developing System Dynamics and Agent-Based Models (ABMs) to simulate BRD epidemiology, social drivers, and intervention feedback in integrated beef supply chains.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">💊</div>
+        <h3>Antimicrobial Stewardship</h3>
+        <p>Creating AI-driven decision tools for responsible antibiotic use in livestock systems, linking treatment protocols with economic and sustainability outcomes.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">📊</div>
+        <h3>Feedlot Economics</h3>
+        <p>Designing interactive visualization tools for feedlot and stocker economic decision support, enabling data-driven management for sustainable beef production.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">🌐</div>
+        <h3>Digital Twin Technology</h3>
+        <p>Architecting modular, agent-based digital twin platforms in Unreal Engine for beef cattle production systems, enabling virtual experimentation and scenario planning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT DASHBOARD ── -->
+<section id="impact">
+  <div class="container">
+    <p class="section-label reveal">Impact at a Glance</p>
+    <h2 class="section-title reveal">Research<br><em>metrics</em></h2>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-num">5</div>
+        <div class="metric-label">Peer-Reviewed Papers</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">20<span class="metric-unit">+</span></div>
+        <div class="metric-label">Conference Papers</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num amber">7</div>
+        <div class="metric-label">Oral Presentations</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num amber">5</div>
+        <div class="metric-label">Poster Presentations</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">12<span class="metric-unit">+</span></div>
+        <div class="metric-label">Grants Contributed</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">4</div>
+        <div class="metric-label">Grants Funded</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num amber">50<span class="metric-unit">+</span></div>
+        <div class="metric-label">Undergrads Mentored</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num amber">29</div>
+        <div class="metric-label">Peer Reviews Done</div>
+      </div>
+    </div>
+
+    <div class="charts-grid reveal">
+      <div class="chart-card">
+        <div class="chart-title">Publication Output by Type</div>
+        <div style="position:relative;height:240px;">
+          <canvas id="pubChart" role="img" aria-label="Bar chart: Publications by type. Peer-reviewed: 5, Conference proceedings: 20, In press: 3, Technical briefs: 4, Reviews done: 29.">Publications: peer-reviewed 5, conference 20, in press 3, briefs 4, reviews 29.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Grant Portfolio by Status</div>
+        <div style="position:relative;height:240px;">
+          <canvas id="grantChart" role="img" aria-label="Doughnut chart: Grant status. Funded: 4, Under review: 3, Not funded: 5.">Grants funded 4, under review 3, not funded 5.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Mentorship Reach</div>
+        <div style="position:relative;height:240px;">
+          <canvas id="mentorChart" role="img" aria-label="Horizontal bar chart showing mentorship numbers across categories.">Undergraduate students 50+, graduate students 20, community vaccinators 120, CAHWs trained 120.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Conference Participation (2024–2026)</div>
+        <div style="position:relative;height:240px;">
+          <canvas id="confChart" role="img" aria-label="Bar chart: Conferences attended per year. 2024: 7, 2025: 9, 2026: 6 so far.">Conferences: 2024: 7, 2025: 9, 2026: 6.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PUBLICATIONS ── -->
+<section id="publications">
+  <div class="container">
+    <p class="section-label reveal">Scholarship</p>
+    <h2 class="section-title reveal">Publications &amp;<br><em>presentations</em></h2>
+
+    <div class="pub-tabs">
+      <button class="pub-tab active" onclick="showTab('peer')">Peer-Reviewed</button>
+      <button class="pub-tab" onclick="showTab('conf')">Conference Proceedings</button>
+      <button class="pub-tab" onclick="showTab('oral')">Oral Presentations</button>
+      <button class="pub-tab" onclick="showTab('poster')">Poster Presentations</button>
+    </div>
+
+    <!-- PEER REVIEWED -->
+    <div class="pub-list active" id="tab-peer">
+      <div class="pub-item">
+        <div class="pub-type">Journal Article</div>
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Bovine Respiratory Disease: Epidemiological Drivers, Transmission Dynamics, and Economic Implications in Beef Production Systems</div>
+        <div class="pub-authors">Adekunle, A., &amp; Kaniyamattam, K.</div>
+        <div class="pub-venue">Agriculture, 16(3), 311</div>
+        <a class="pub-link" href="https://doi.org/10.3390/agriculture16030311" target="_blank" rel="noopener">↗ doi.org/10.3390/agriculture16030311</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Journal Article · In Press <span class="badge badge-press">In Press</span></div>
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Mapping Risk Factor Variability and Disease Dynamics of Bovine Respiratory Disease in Beef Production Systems: A Scoping Review</div>
+        <div class="pub-authors">Adekunle, A., Gaines, A., Lenin, D., et al., Cooke R., Kaniyamattam, K.</div>
+        <div class="pub-venue">In Press</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Journal Article · In Press <span class="badge badge-press">In Press</span></div>
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Machine Learning-Based Risk Prediction of Bovine Respiratory Disease in Feedlot Cattle Using Comprehensive Epidemiological Risk Factors</div>
+        <div class="pub-authors">Adekunle, A., Kniffen, E., Pi, Y., Kaniyamattam, K.</div>
+        <div class="pub-venue">In Press</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Journal Article · Preprint <span class="badge badge-press">Preprint</span></div>
+        <div class="pub-year">2026</div>
+        <div class="pub-title">How Guided Teamwork Shapes Critical Thinking in Interdisciplinary Research: Probing Collaborative Models Among Undergraduate Students</div>
+        <div class="pub-authors">Adekunle, A., Kaniyamattam, K.</div>
+        <div class="pub-venue">Impact: The Journal of the Center for Interdisciplinary Teaching &amp; Learning</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Conference Paper</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">An agent-based modeling framework for bovine respiratory disease management in integrated beef supply chains</div>
+        <div class="pub-authors">Adekunle, A., Rahimifar, A., Kaniyamattam, K.</div>
+        <div class="pub-venue">Animal — Science Proceedings, 16(4), 578–579</div>
+        <a class="pub-link" href="https://doi.org/10.1016/j.anscip.2025.08.203" target="_blank" rel="noopener">↗ doi.org/10.1016/j.anscip.2025.08.203</a>
+      </div>
+    </div>
+
+    <!-- CONFERENCE PROCEEDINGS -->
+    <div class="pub-list" id="tab-conf">
+      <div class="pub-item">
+        <div class="pub-type">Journal of Animal Science</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Feedlot economic visualization decision support tool for sustainable beef production</div>
+        <div class="pub-authors">Adekunle, A., Kaniyamattam, K.</div>
+        <div class="pub-venue">Journal of Animal Science, 103(Suppl_3), 246–247</div>
+        <a class="pub-link" href="https://doi.org/10.1093/jas/skaf300.288" target="_blank" rel="noopener">↗ doi.org/10.1093/jas/skaf300.288</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Journal of Animal Science</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Epidemiological risk factor dynamics of Bovine Respiratory Disease in U.S. beef production systems</div>
+        <div class="pub-authors">Adekunle, A., Kaniyamattam, K., Cooke, R.F.</div>
+        <div class="pub-venue">Journal of Animal Science, 103(Suppl_3), 47–48</div>
+        <a class="pub-link" href="https://doi.org/10.1093/jas/skaf300.060" target="_blank" rel="noopener">↗ doi.org/10.1093/jas/skaf300.060</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">System Dynamics Conference</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">From stress to sustainability: Navigating BRD-mediated feedback interactions in integrated beef production systems</div>
+        <div class="pub-authors">Adekunle, A., Turner, B., Tedeschi, L., Kaniyamattam, K.</div>
+        <div class="pub-venue">International System Dynamics Conference, Boston, MA</div>
+        <a class="pub-link" href="https://www.researchgate.net/publication/396864091" target="_blank" rel="noopener">↗ ResearchGate</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Joint Mathematics Meetings</div>
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Stochastic Modeling of Bovine Respiratory Disease Using Agent-Based Modeling</div>
+        <div class="pub-authors">Kniffen, E., Adekunle, A., Agnoor, P., Akpenyi, O., Bose, S.</div>
+        <div class="pub-venue">Joint Mathematics Meetings (JMM 2026)</div>
+        <a class="pub-link" href="https://meetings.ams.org/math/jmm2026/meetingapp.cgi/Paper/57977" target="_blank" rel="noopener">↗ AMS Paper 57977</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Animal Science Proceedings</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Activity recognition in beef cattle Calan gate using CLIP and YOLO v11</div>
+        <div class="pub-authors">Vysyaraju, U.S.R., Moon, S., Mendes, E.D.M., Adekunle, A.J., et al.</div>
+        <div class="pub-venue">Animal — Science Proceedings, 16(4), 578–579</div>
+        <a class="pub-link" href="https://doi.org/10.1016/j.anscip.2025.08.202" target="_blank" rel="noopener">↗ doi.org/10.1016/j.anscip.2025.08.202</a>
+      </div>
+    </div>
+
+    <!-- ORAL PRESENTATIONS -->
+    <div class="pub-list" id="tab-oral">
+      <div class="pub-item">
+        <div class="pub-type">Oral Presentation</div>
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Precision Livestock Technology for DART Score Prediction in Feedlot Production. Computer Vision and VLMs</div>
+        <div class="pub-venue">AI Bridge Summit, Texas A&M Institute of Data Science (TAMIDS), College Station, TX</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Oral Presentation — Best Oral Award 🏆</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Decision Modeling Backed by AI for Antimicrobial Stewardship in Beef Production Systems</div>
+        <div class="pub-venue">TAMU West Africa Graduate Students Multidisciplinary Research Conference, College Station, TX</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Oral Presentation</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">An Agent-Based Model (ABM) of Bovine Respiratory Disease in Integrated Beef Production Supply Chain</div>
+        <div class="pub-venue">TAMU Student Research Week, Session 2.2</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Oral Presentation · 3-Minute Thesis</div>
+        <div class="pub-year">2024</div>
+        <div class="pub-title">Artificial Intelligence for Antimicrobial Stewardship in Livestock Systems</div>
+        <div class="pub-venue">Graduate and Professional School Three-Minute Thesis Competition, Texas A&M University</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Oral Presentation</div>
+        <div class="pub-year">2024</div>
+        <div class="pub-title">Feedlot Economics and Management: A Visualization Tool for Decision Support</div>
+        <div class="pub-venue">Department of Animal Science, Texas A&amp;M University</div>
+      </div>
+    </div>
+
+    <!-- POSTER PRESENTATIONS -->
+    <div class="pub-list" id="tab-poster">
+      <div class="pub-item">
+        <div class="pub-type">Poster Presentation</div>
+        <div class="pub-year">2026</div>
+        <div class="pub-title">Design and Implementation of a Digital Twin Architecture for Beef Cattle Production Systems: A Modular, Agent-Based Platform Built in Unreal Engine</div>
+        <div class="pub-venue">Digital Twin Symposium, College Station, TX</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Poster Presentation</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Artificial Intelligence-Driven Stocker Economics Visualization Decision Support Tool for Sustainable Beef Production</div>
+        <div class="pub-venue">Texas and Southern Cattle Raisers Association Conference, Fort Worth, TX</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Poster Presentation</div>
+        <div class="pub-year">2025</div>
+        <div class="pub-title">Artificial Intelligence-Driven Decision Tools for Antimicrobial Stewardship in Livestock Systems</div>
+        <div class="pub-venue">Artificial Intelligence in Agriculture Conference, Starkville, MS</div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-type">Poster Presentation</div>
+        <div class="pub-year">2024</div>
+        <div class="pub-title">Hybridizing Precision Livestock Technology and Decision Modeling for Predicting Bovine Respiratory Disease</div>
+        <div class="pub-venue">Data-Driven Intelligent Agricultural Systems Conference, College Station, TX</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">Portfolio</p>
+    <h2 class="section-title reveal">Research projects<br>&amp; <em>tools</em></h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Agent-Based Model · BRD in Beef Systems</h3>
+        <p>Stochastic agent-based model simulating Bovine Respiratory Disease dynamics across integrated beef supply chains, built in NetLogo.</p>
+        <a class="project-link" href="https://drive.google.com/file/d/1otcl8VFjdikaAWwujgJDmOZLc2OLBben/view?usp=sharing" target="_blank">↗ View Sample Design</a>
+      </div>
+      <div class="project-card">
+        <h3>Feedlot Economics Decision Visualization Tool</h3>
+        <p>Interactive data visualization dashboard for feedlot and stocker decision support — integrating epidemiological risk factors with economic outcomes.</p>
+        <a class="project-link" href="https://drive.google.com/file/d/160mEq7yYnfa-Fzcm5zwZX-fnU35i9oSZ/view?usp=sharing" target="_blank">↗ View TRL-4 Version</a>
+      </div>
+      <div class="project-card">
+        <h3>System Dynamics Model · BRD Causal Loop</h3>
+        <p>System dynamics modeling linking epidemiological and social drivers from susceptibility to resilience in feedlot BRD management.</p>
+        <a class="project-link" href="https://drive.google.com/file/d/1adEm0F-7naRAhlmo_NwlgUG4K07aZHeD/view?usp=drive_link" target="_blank">↗ View Causal Loop Diagram</a>
+      </div>
+      <div class="project-card">
+        <h3>AI-Powered Veterinary SOAP Prediction Tool</h3>
+        <p>Diagnostic assistance tool using AI for veterinary SOAP notes, available in standard and RAG-enhanced versions for clinical decision support.</p>
+        <a class="project-link" href="https://drive.google.com/file/d/1dWmAtCJie_GZRByWYW0Mrzb5J_I7GVmd/view?usp=sharing" target="_blank">↗ View Diagnostic Tool</a>
+      </div>
+      <div class="project-card">
+        <h3>Digital Twin · Beef Cattle (Unreal Engine)</h3>
+        <p>Modular, agent-based digital twin architecture for beef cattle production systems, enabling virtual scenario planning and real-time simulation.</p>
+        <a class="project-link" href="https://github.com/Adeolujoe" target="_blank">↗ GitHub Repositories</a>
+      </div>
+      <div class="project-card">
+        <h3>SmartDVM Veterinary Management Platform</h3>
+        <p>Veterinary practice management system developed to modernize clinical workflows for private and public veterinary establishments across Nigeria.</p>
+        <a class="project-link" href="https://docs.google.com/presentation/d/1iPxsBnCTnD6UP34Ufj9A38eu12JMSx5yXd1GgAjKWMw/edit?usp=sharing" target="_blank">↗ Platform Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── GRANTS ── -->
+<section id="grants">
+  <div class="container">
+    <p class="section-label reveal">Funding</p>
+    <h2 class="section-title reveal">Grant portfolio</h2>
+    <div class="grants-grid">
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">NVIDIA Research Capacity Grant — AI-Powered Computer Vision System for BRD Detection</div>
+          <div class="grant-org">NVIDIA · 2025</div>
+        </div>
+        <div class="grant-status status-funded">Funded ✓</div>
+      </div>
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">AgriLife Research Capacity Grant — Advanced Monitoring System for Cattle Research</div>
+          <div class="grant-org">AgriLife Research, Texas A&amp;M · 2025</div>
+        </div>
+        <div class="grant-status status-funded">Funded ✓</div>
+      </div>
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">TAMIDS Early Career Collaboration — Computer Vision Data Pipeline for BRD Prediction</div>
+          <div class="grant-org">Texas A&amp;M Institute of Data Science · 2024</div>
+        </div>
+        <div class="grant-status status-funded">Funded ✓</div>
+      </div>
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">USAID/CRS PAVES Farmer to Farmer — Engendering Nigerian Livestock System through Knowledge and Technological Translation</div>
+          <div class="grant-org">USAID/CRS · 2024</div>
+        </div>
+        <div class="grant-status status-funded">Approved*</div>
+      </div>
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">TAMIDS AI Bridge Seed Grant — Adaptive AI Tool for BRD Management and Education (Socratic Scaffolding)</div>
+          <div class="grant-org">Texas A&amp;M Institute of Data Science · 2026</div>
+        </div>
+        <div class="grant-status status-review">Under Review</div>
+      </div>
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">AFRI-SAS — BeefShield: AI-Enabled Health Intelligence for Livestock Disease Losses</div>
+          <div class="grant-org">Agriculture &amp; Food Research Initiative · 2026</div>
+        </div>
+        <div class="grant-status status-review">Under Review</div>
+      </div>
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">NSF Emerging Mathematics in Biology — Multiscale Decision Modeling of BRD for Sustainable Beef Production</div>
+          <div class="grant-org">National Science Foundation · 2026</div>
+        </div>
+        <div class="grant-status status-review">Under Review</div>
+      </div>
+      <div class="grant-item">
+        <div>
+          <div class="grant-title">USDA/NIFA IDEAS — Mitigating BRD through Decision Modeling and Precision Livestock Technologies</div>
+          <div class="grant-org">USDA/NIFA · 2024</div>
+        </div>
+        <div class="grant-status status-other">Not Funded</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-dim);margin-top:16px">* Project approved but subsequently cancelled. Total of 12+ grant submissions across the portfolio.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TEACHING ── -->
+<section id="teaching">
+  <div class="container">
+    <p class="section-label reveal">Service</p>
+    <h2 class="section-title reveal">Teaching &amp;<br><em>mentorship</em></h2>
+    <div class="teaching-grid">
+      <div class="teaching-col">
+        <h3>Teaching &amp; Instruction</h3>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Teaching Assistant, ANSC 111 — Animal Production Systems</div>
+            <div class="t-year">2026</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Teaching Assistant, ANSC 108 — General Animal Science Lab</div>
+            <div class="t-year">2024</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Facilitator, Graduate Mentoring Academy</div>
+            <div class="t-year">2025, 2026</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Expert Judge, TAMU Student Research Week</div>
+            <div class="t-year">2026</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Category Judge (Life Science), Texas Science and Engineering Fair (TXSEF)</div>
+            <div class="t-year">2025, 2026</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Data Science Capstone Project Mentor</div>
+            <div class="t-year">2024, 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="teaching-col">
+        <h3>Organizations &amp; Service</h3>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">President, Fellowship of International Graduate Students, TAMU</div>
+            <div class="t-year">2025, 2026</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Research Mentor, STEM Leadership, Aggie Collaborate Program</div>
+            <div class="t-year">2024, 2025, 2026</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Member, Council for Agricultural Science and Technology (CAST), USA</div>
+            <div class="t-year">2024 –</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Outreach Officer, TAMU International Students Association</div>
+            <div class="t-year">2024, 2025</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Fellow, Center for Integration of Research, Teaching &amp; Learning (CIRTL-TAR)</div>
+            <div class="t-year">2025</div>
+          </div>
+        </div>
+        <div class="teaching-item">
+          <div class="t-dot"></div>
+          <div>
+            <div class="t-text">Tony Elumelu Foundation — Alumnus &amp; Mentor</div>
+            <div class="t-year">2018 –</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AWARDS ── -->
+<section id="awards">
+  <div class="container">
+    <p class="section-label reveal">Recognition</p>
+    <h2 class="section-title reveal">Awards &amp;<br><em>honors</em></h2>
+    <div class="awards-grid">
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">TAMU Outstanding Graduate Mentoring Award</div>
+          <div class="award-year">2026</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Louis and Constance Fields Scholarship, Department of Animal Science</div>
+          <div class="award-year">2026</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Agricultural Graduate Excellence Leadership Community Travel Award</div>
+          <div class="award-year">2026</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Fellow, CIRTL-TAR (Center for Integration of Research, Teaching &amp; Learning)</div>
+          <div class="award-year">2025</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Cartwright Scholarship, College of Agriculture and Life Sciences</div>
+          <div class="award-year">2025</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Best Oral Presentation — TAMU WAGSA Multidisciplinary Conference</div>
+          <div class="award-year">2025</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Member, Agricultural Graduate Excellence Leadership Community (AgGIE LC)</div>
+          <div class="award-year">2025</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Department of Animal Science Travel Award</div>
+          <div class="award-year">2025</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Texas A&M University, Department of Animal Science Graduate Scholarship</div>
+          <div class="award-year">2024</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Quantic EMBA Scholarship Award</div>
+          <div class="award-year">2023</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Ikore International Development — Staff of the Year</div>
+          <div class="award-year">2021</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-star">★</div>
+        <div>
+          <div class="award-name">Tony Elumelu Foundation Grant Awardee</div>
+          <div class="award-year">2018</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <p class="section-label" style="text-align:center">Get in touch</p>
+      <h2 class="section-title" style="text-align:center; margin-bottom:16px">Let's <em>connect</em></h2>
+      <p>Whether you're interested in collaborating on research, discussing AI applications in livestock systems, or exploring mentorship opportunities — I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:hnj@tamu.edu">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          hnj@tamu.edu
+        </a>
+        <a class="contact-link" href="https://github.com/Adeolujoe" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub Profile
+        </a>
+        <a class="contact-link" href="https://tamids.tamu.edu/2025/04/22/smart-livestock-farming/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+          TAMIDS Feature
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Harshit N. Joe · Texas A&M University · Bryan, Texas</div>
+  <div style="margin-top:6px">PhD Candidate, Animal Science · AI for Sustainable Livestock Systems Lab</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  /* ── TAB SWITCHING ── */
+  function showTab(name) {
+    document.querySelectorAll('.pub-list').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll('.pub-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+    revealItems();
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+
+  function revealItems() {
+    document.querySelectorAll('.reveal, .edu-item, .research-card, .metric-card, .pub-item, .grant-item, .teaching-item, .award-item, .project-card').forEach(el => {
+      observer.observe(el);
+    });
+  }
+  revealItems();
+
+  /* ── CHARTS ── */
+  const chartDefaults = {
+    font: { family: "'DM Sans', sans-serif", size: 12 },
+    color: '#7A8494'
+  };
+  Chart.defaults.font = chartDefaults.font;
+  Chart.defaults.color = chartDefaults.color;
+
+  const teal = '#1DA57A';
+  const amber = '#E8A838';
+  const dimTeal = 'rgba(29,165,122,0.25)';
+  const dimAmber = 'rgba(232,168,56,0.25)';
+  const dimBlue = 'rgba(99,135,210,0.6)';
+  const dimRed = 'rgba(220,95,95,0.5)';
+  const dimGray = 'rgba(100,110,125,0.5)';
+
+  /* Publication chart */
+  new Chart(document.getElementById('pubChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Peer-Reviewed', 'Conference\nProceedings', 'In Press /\nPreprint', 'Technical\nBriefs', 'Reviews\nCompleted'],
+      datasets: [{
+        label: 'Count',
+        data: [2, 20, 3, 4, 29],
+        backgroundColor: [teal, dimTeal, amber, dimAmber, dimGray],
+        borderRadius: 4,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 11 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true, ticks: { stepSize: 5 } }
+      }
+    }
+  });
+
+  /* Grant chart */
+  new Chart(document.getElementById('grantChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Funded (4)', 'Under Review (3)', 'Not Funded (5)'],
+      datasets: [{
+        data: [4, 3, 5],
+        backgroundColor: [teal, amber, 'rgba(100,110,125,0.5)'],
+        borderWidth: 0,
+        hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '65%',
+      plugins: {
+        legend: {
+          display: true, position: 'bottom',
+          labels: { padding: 16, usePointStyle: true, pointStyle: 'rect', font: { size: 11 } }
+        }
+      }
+    }
+  });
+
+  /* Mentorship chart */
+  new Chart(document.getElementById('mentorChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Undergrads Mentored', 'Graduate Students', 'CAHWs Trained', 'Village Vaccinators'],
+      datasets: [{
+        label: 'People',
+        data: [50, 20, 120, 104],
+        backgroundColor: [teal, dimTeal, amber, dimAmber],
+        borderRadius: 4,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true },
+        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  /* Conference chart */
+  new Chart(document.getElementById('confChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2024', '2025', '2026'],
+      datasets: [{
+        label: 'Conferences Attended',
+        data: [7, 9, 6],
+        backgroundColor: [dimTeal, teal, dimTeal],
+        borderRadius: 4,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true, ticks: { stepSize: 2 } }
+      }
+    }
+  });
+
+  /* ── NAV ACTIVE STATE ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : '';
+    });
+  });
+</script>
+</body>
+</html>
